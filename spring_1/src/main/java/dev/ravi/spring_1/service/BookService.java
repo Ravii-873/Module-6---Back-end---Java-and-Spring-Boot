@@ -18,4 +18,8 @@ public class BookService {
     public BookModel findById(Long id){
         return this.bookRepository.findById(id);
     }
+
+    public BookModel createBook(BookModel newBook){
+        return this.bookRepository.createBook(newBook);
+    }
 }

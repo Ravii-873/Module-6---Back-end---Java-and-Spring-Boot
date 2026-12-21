@@ -29,4 +29,10 @@ public class BookRepository {
     public BookModel findById(Long id){
         return bookList.stream().filter(book -> book.getId().equals(id)).findFirst().get();
     }
+
+    public BookModel createBook(BookModel newBook){
+        newBook.setId(bookList.getLast().getId() + 1);
+        bookList.add(newBook);
+        return newBook;
+    }
 }

@@ -1,13 +1,20 @@
 package dev.ravi.spring_1.controller;
 
 import dev.ravi.spring_1.model.BookModel;
+
+import java.net.URI;
 import java.util.List;
 import dev.ravi.spring_1.service.BookService;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/books")
@@ -16,12 +23,27 @@ public class BookController {
     private BookService bookService;
     
     @GetMapping
-    public List<BookModel> findAllBooks() {
-        return this.bookService.findAllBooks();
+    public ResponseEntity<List<BookModel>> findAllBooks() {
+        List<BookModel> list = this.bookService.findAllBooks();
+        return ResponseEntity.ok(list);
     }
 
     @GetMapping("/{id}")
-    public BookModel findById(@PathVariable("id") Long id){
-        return this.bookService.findById(id);
+    public ResponseEntity<BookModel> findById(@PathVariable("id") Long id){
+        BookModel foundBook = this.bookService.findById(id);
+        return ResponseEntity.ok(foundBook);
+    }
+
+    @PostMapping
+    public ResponseEntity<BookModel> createBook(
+        @RequestBody BookModel newBook, 
+        UriComponentsBuilder uriCompBuild
+    ) {
+        BookModel returnBook = this.bookService.createBook(newBook);
+        URI uri = uriCompBuild
+                .path("/books/{id}")
+                .buildAndExpand(returnBook.getId())
+                .toUri();
+        return ResponseEntity.created(uri).body(returnBook);
     }
 }
