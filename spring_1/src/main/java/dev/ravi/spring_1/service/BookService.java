@@ -1,0 +1,21 @@
+package dev.ravi.spring_1.service;
+
+import dev.ravi.spring_1.model.BookModel;
+import java.util.List;
+import dev.ravi.spring_1.repository.BookRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class BookService {
+    @Autowired
+    private BookRepository bookRepository = new BookRepository();
+
+    public List<BookModel> findAllBooks(){
+        return this.bookRepository.findAllBooks();
+    }
+
+    public BookModel findById(Long id){
+        return this.bookRepository.findById(id);
+    }
+}
