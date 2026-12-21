@@ -1,6 +1,8 @@
 package dev.ravi.spring_1.repository;
 
 import dev.ravi.spring_1.model.BookModel;
+import dev.ravi.spring_1.utilities.BookComparator;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Repository;
@@ -34,5 +36,20 @@ public class BookRepository {
         newBook.setId(bookList.getLast().getId() + 1);
         bookList.add(newBook);
         return newBook;
+    }
+
+    public BookModel updateBook(BookModel toUpdate) {
+        BookModel previousVersion = bookList
+                .stream()
+                .filter(book -> book.getId().equals(toUpdate.getId()))
+                .findFirst()
+                .get();
+
+        bookList.remove(previousVersion);
+        bookList.add(toUpdate);
+
+        bookList.sort(new BookComparator());
+        
+        return toUpdate;
     }
 }

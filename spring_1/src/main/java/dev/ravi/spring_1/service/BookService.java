@@ -22,4 +22,8 @@ public class BookService {
     public BookModel createBook(BookModel newBook){
         return this.bookRepository.createBook(newBook);
     }
+
+    public BookModel updateBook(BookModel toUpdate) {
+        return this.bookRepository.updateBook(toUpdate);
+    }
 }
