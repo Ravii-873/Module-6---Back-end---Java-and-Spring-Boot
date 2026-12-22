@@ -1,6 +1,7 @@
 package dev.ravi.spring_1.controller;
 
 import dev.ravi.spring_1.model.BookModel;
+import dev.ravi.spring_1.model.BookTitle;
 import dev.ravi.spring_1.service.BookService;
 
 import java.net.URI;
@@ -11,6 +12,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -50,6 +52,15 @@ public class BookController {
     @PutMapping
     public ResponseEntity<BookModel> updateBook(@RequestBody BookModel toUpdate) {
         BookModel updatedBook = this.bookService.updateBook(toUpdate);
+        return ResponseEntity.ok(updatedBook);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<BookModel> updateBookTitle(
+        @PathVariable Long id, 
+        @RequestBody BookTitle bookTitle
+    ) {
+        BookModel updatedBook = this.bookService.updateBookTitle(id, bookTitle);
         return ResponseEntity.ok(updatedBook);
     }
 }

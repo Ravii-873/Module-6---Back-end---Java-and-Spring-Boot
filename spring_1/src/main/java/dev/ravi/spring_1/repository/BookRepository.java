@@ -1,6 +1,7 @@
 package dev.ravi.spring_1.repository;
 
 import dev.ravi.spring_1.model.BookModel;
+import dev.ravi.spring_1.model.BookTitle;
 import dev.ravi.spring_1.utilities.BookComparator;
 
 import java.util.ArrayList;
@@ -52,4 +53,16 @@ public class BookRepository {
         
         return toUpdate;
     }
+
+	public BookModel updateBookTitle(Long id, String title) {
+        BookModel toUpdate = bookList
+                .stream()
+                .filter(book -> book.getId().equals(id))
+                .findFirst()
+                .get();
+
+        toUpdate.setTitle(title);
+        
+        return toUpdate;
+	}
 }
