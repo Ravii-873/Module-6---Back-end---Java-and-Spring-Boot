@@ -32,4 +32,8 @@ public class BookService {
     public BookModel updateBookTitle(Long id, BookTitle bookTitle) {
         return this.bookRepository.updateBookTitle(id, bookTitle.getTitle());
     }
+
+    public void deleteBook(Long id) {
+        this.bookRepository.deleteBook(id);
+    }
 }

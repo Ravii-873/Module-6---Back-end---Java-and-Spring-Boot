@@ -62,7 +62,17 @@ public class BookRepository {
                 .get();
 
         toUpdate.setTitle(title);
-        
+
         return toUpdate;
 	}
+
+    public void deleteBook(Long id) {
+        BookModel toDelete = bookList
+                .stream()
+                .filter(book -> book.getId().equals(id))
+                .findFirst()
+                .get();
+                
+        bookList.remove(toDelete);
+    }
 }
